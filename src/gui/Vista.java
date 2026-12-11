@@ -8,10 +8,12 @@ import com.github.lgooddatepicker.components.DatePicker;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.io.ObjectOutputStream;
 
 public class Vista {
     private JTabbedPane tabbedPane1;
     private JPanel panel1;
+    private final static String TITULO_FRAME = "Outlet Ropa";
 
     // Camisetas
     JPanel JPanelCamiseta;
@@ -62,7 +64,11 @@ public class Vista {
     JPasswordField adminPassword;
 
     public Vista() {
-        frame = new JFrame("Outlet de ropa");
+        super(TITULO_FRAME);
+        initFrame();
+    }
+
+    public void initFrame() {
         frame.setContentPane(panel1);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
@@ -94,7 +100,20 @@ public class Vista {
 
     private void setAdminDialogs() {
         btnValidate = new JButton("Validar");
+        btnValidate.setActionCommand("abrirOpciones");
 
+        adminPassword = new JPasswordField();
+        adminPassword.setPreferredSize(new Dimension(100,26));
+
+        Object[] options = new Object[] {adminPassword, btnValidate};
+        JOptionPane jop = new JOptionPane("Introduce la contraseña",
+                JOptionPane.WARNING_MESSAGE, JOptionPane.YES_NO_OPTION, null, options);
+
+        adminPasswordDialog = new JDialog(this, "Opciones", true);
+        adminPasswordDialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+        adminPasswordDialog.setContentPane(jop);
+        adminPasswordDialog.pack();
+        adminPasswordDialog.setLocationRelativeTo(this);
     }
 
     private void setEnumComboBox() {
